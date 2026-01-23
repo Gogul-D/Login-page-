@@ -24,24 +24,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    // Dummy users with themes
+    
     $users = [
-        'gokul' => ['email' => 'goku1@gmail.com', 'password' => 'Gokul@123', 'theme' => 'dark'],
+        'gokul' => ['email' => 'gokul@gmail.com', 'password' => 'Gokul@123', 'theme' => 'dark'],
         'arun' => ['email' => 'arun@gmail.com', 'password' => 'Arun@123', 'theme' => 'warm'],
         'Ram3' => ['email' => 'ram@gmail.com', 'password' => 'Ram@123', 'theme' => 'light'],
         'admin' => ['email' => 'admin@gmail.com', 'password' => 'Admin@123', 'theme' => 'light'],
     ];
 
     if (isset($users[$username]) && $users[$username]['email'] === $email && $users[$username]['password'] === $password) {
-        $_SESSION['user_id'] = $username; // Using username as user_id for simplicity
+        $_SESSION['user_id'] = $username; 
         $_SESSION['username'] = $username;
         $_SESSION['email'] = $email;
         $theme = $users[$username]['theme'];
         $_SESSION['theme'] = $theme;
 
-        // Always set theme cookie for persistence
-        setcookie('user_theme', $theme, time() + 60); // 60 seconds for testing; change to 7*24*60*60 for 7 days
-
+   
+        setcookie('user_theme', $theme, time() + 60);
         if ($remember_me) {
             setcookie('remember_username', $username, time() + 60);
         } else {
