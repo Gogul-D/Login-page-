@@ -26,10 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Dummy users with themes
     $users = [
-        'user1' => ['email' => 'user1@example.com', 'password' => 'User1@123', 'theme' => 'dark'],
-        'user2' => ['email' => 'user2@example.com', 'password' => 'User2@123', 'theme' => 'warm'],
-        'user3' => ['email' => 'user3@example.com', 'password' => 'User3@123', 'theme' => 'light'],
-        'admin' => ['email' => 'admin@example.com', 'password' => 'Admin@123', 'theme' => 'light'],
+        'gokul' => ['email' => 'goku1@gmail.com', 'password' => 'Gokul@123', 'theme' => 'dark'],
+        'arun' => ['email' => 'arun@gmail.com', 'password' => 'Arun@123', 'theme' => 'warm'],
+        'Ram3' => ['email' => 'ram@gmail.com', 'password' => 'Ram@123', 'theme' => 'light'],
+        'admin' => ['email' => 'admin@gmail.com', 'password' => 'Admin@123', 'theme' => 'light'],
     ];
 
     if (isset($users[$username]) && $users[$username]['email'] === $email && $users[$username]['password'] === $password) {
