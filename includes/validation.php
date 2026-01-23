@@ -28,7 +28,8 @@ function validate_password($password) {
     if (strlen($password) < 8) {
         return "Password must be at least 8 characters long.";
     }
-    if (!preg_match('/[A-Z]/', $password) || !preg_match('/[0-9]/', $password) || !preg_match('/[^a-zA-Z0-9]/', $password)) {
+    if (!preg_match('/[A-Z]/', $password) || !preg_match('/[0-9]/', $password) || !preg_match('/[^a-zA-Z0-9]/', $password)) 
+    {
         return "Password must contain at least one uppercase letter, one digit, and one special character.";
     }
     return "";
